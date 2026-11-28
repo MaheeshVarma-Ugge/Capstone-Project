@@ -1,96 +1,182 @@
-# AI Interview Pro — Modern AI Mock Interview Platform
+AI Interview Pro — Autonomous Intelligent Mock Interview & Evaluation System
+Capstone Project — Team 190
+Repository: AI-INTERVIEW-PREPARATION-CAPSTONE-PROJECT-TEAM190
 
-A modern, high-converting, responsive web application interface (Frontend SPA) for AI-powered interview preparation. Built using clean **HTML5**, **modern CSS3** (Custom properties, dark glassmorphism, responsive Grid/Flexbox), and **modular vanilla JavaScript**.
+📌 Executive Summary & Abstract
+Securing technical, analytical, and managerial roles in modern competitive hiring requires strong subject mastery, crisp communication under time constraints, and the ability to formulate responses adhering to structured frameworks such as STAR (Situation, Task, Action, Result). Traditional preparation methods—such as static question banks or human mock interviews—often suffer from static questioning, lack of domain customization, subjective evaluation biases, and scheduling barriers.
 
----
+AI Interview Pro is an autonomous, full-stack, voice-enabled interview preparation system engineered to simulate realistic corporate technical and behavioral interviews. By leveraging cutting-edge Large Language Models (LLMs), real-time speech processing via browser-native Web Speech APIs, and an automated multi-criteria evaluation engine, the platform creates an adaptive, resume-aware interview environment. Candidates receive honest, data-driven scorecards, granular category assessments (Technical, Aptitude, Behavioral), and actionable improvement roadmaps tailored specifically to their performance.
 
-## 🚀 Key Features & Screen Navigation
+🌟 Key System Capabilities & Architectural Highlights
+1. Context-Aware Adaptive Question Generation
+Dynamic prompt engineering synthesizes candidate resumes, target job descriptions (JDs), and selected difficulty levels into tailored interview question sets.
+Strict anti-hallucination and anti-repetition constraints ensure distinct questions across Technical, Aptitude, and HR/Behavioral dimensions.
+Zero boilerplate: questions focus directly on candidate projects, architectural trade-offs, algorithms, and situational scenarios.
+2. Multi-Modal Conversational AI Engine
+Intelligent Speech Synthesis (TTS): Natural, debounce-protected speech synthesis reads each question aloud with synchronized facial visualizer animations.
+Real-Time Voice Dictation (STT): Continuous speech recognition with dual-stream tokenization (interim buffer vs. final commit) completely eliminates stuttering and duplicate speech transcription.
+Hands-Free Voice Command Navigation: Candidates can conduct interviews entirely via natural speech commands without touching a mouse or keyboard.
+3. Rigorous Evaluation & Honest Scoring Matrix
+STAR Rubric Evaluation: Answers are graded against objective criteria including technical accuracy, conceptual clarity, depth of explanation, and conciseness.
+Zero-Credit Enforcement for Skipped/Empty Answers: Unlike conventional platforms that generate generic placeholder praise, unanswered or skipped questions receive an honest score of 0, accompanied by targeted study recommendations and model reference answers.
+Non-Redundant Feedback Engine: Evaluates overall performance without repeating critique cards, isolating concrete weaknesses and highlighting demonstrable strengths.
+4. Interactive Holographic AI Interviewer Interface
+Audio-responsive waveform canvas reacts dynamically to interviewer speech and candidate voice inputs.
+Responsive, dark-mode glassmorphic interface built with clean HTML5/CSS3 and modular ES6+ JavaScript, designed with zero unnecessary framework bloat.
+5. Persistent Historical Analytics
+Embedded SQLite3 relational backend records complete session audits, including verbatim transcripts, scoring rubrics, and category-level progress over time.
+Integrated dashboard with dynamic readiness scores and interactive trend visualizations.
+🏗️ System Architecture
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                      Candidate Client (Browser)                        │
+ │  ┌──────────────────────────────────────────────────────────────────┐  │
+ │  │               Responsive Glassmorphic UI (SPA)                   │  │
+ │  │   [Landing]  [Auth]  [Setup/JD]  [Live Interview]  [Scorecard]   │  │
+ │  └───────────────┬───────────────────────────────┬──────────────────┘  │
+ │                  │ Web Speech API                │ Fetch / REST API    │
+ │       ┌──────────┴──────────┐                    │                     │
+ │       │  TTS & STT Engine   │                    │                     │
+ │       │ (Voice Commands &   │                    │                     │
+ │       │  Speech Dictation)  │                    │                     │
+ │       └─────────────────────┘                    │                     │
+ └──────────────────────────────────────────────────┼─────────────────────┘
+                                                    │ HTTP :5005
+                                                    ▼
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                       Backend Engine (Flask)                           │
+ │                                                                        │
+ │   ┌──────────────────────┐        ┌────────────────────────────────┐   │
+ │   │  REST API Endpoints  │        │       OpenRouter LLM Client    │   │
+ │   │  • /api/generate-q   │◄──────►│       (GLM-5.3-Flash / Gemini) │   │
+ │   │  • /api/evaluate     │        │   Contextual Prompt Pipelines  │   │
+ │   │  • /api/analytics    │        └────────────────────────────────┘   │
+ │   └──────────┬───────────┘                                             │
+ │              │                                                         │
+ │              ▼                                                         │
+ │   ┌────────────────────────────────────────────────────────────────┐   │
+ │   │                   SQLite3 Relational Storage                   │   │
+ │   │   • Users  • Interviews  • Questions  • Transcripts  • Scores  │   │
+ │   └────────────────────────────────────────────────────────────────┘   │
+ └────────────────────────────────────────────────────────────────────────┘
+🛠️ Technology Stack
+Layer	Technologies & Frameworks	Purpose & Implementation Details
+Frontend UI	HTML5, Modern CSS3 (Glassmorphism, Flex/Grid)	High-speed, responsive, accessible user interface with zero build dependencies
+Client Scripting	Vanilla ES6+ JavaScript, Canvas API	Modular SPA routing, state management, and real-time audio visualizer rendering
+Speech Processing	Web Speech API (SpeechRecognition, SpeechSynthesis)	In-browser speech-to-text dictation, voice command parser, and text-to-speech narration
+Backend API	Python 3.11, Flask, Flask-CORS	RESTful microservice handling prompt construction, session orchestration, and evaluation
+LLM Provider	OpenRouter API (z-ai/glm-5.3-flash / Google Gemini)	High-throughput, low-latency reasoning engine for bespoke question generation & grading
+Database	SQLite3 with Foreign Key Integrity	Relational storage for candidate credentials, interview metadata, questions, and feedback
+Environment	Python dotenv, Cross-Origin Resource Sharing (CORS)	Secure environment isolation and cross-origin client integration
+🗣️ Voice Command System
+During live interview sessions, candidate speech is parsed in real time by the intent recognition parser. Candidates can speak the following natural phrases to navigate hands-free:
 
-1. **Landing Page**:
-   - High-impact hero section (*"Ace Your Next Interview with AI Precision"*) with animated badges, dynamic social proof stats, and live simulated session preview.
-   - Interactive feature grid highlighting dynamic role-based questions, real-time AI performance analysis, and personalized STAR feedback.
-   - 3-step workflow walkthrough (*Upload Resume $\rightarrow$ Mock Session $\rightarrow$ Scorecard*).
-   - Theme toggle (Dark Tech Modern & Light theme).
+Command Phrase	System Action	Behavioral Effect
+"next question"	goToNextQuestion()	Submits the current answer and navigates to the next question
+"skip question"	skipQuestion()	Marks question as skipped, records 0 score, advances immediately
+"repeat question"	speakCurrentQuestion()	Cancels current speech and re-narrates the question clearly
+"clear answer"	clearCurrentAnswer()	Clears the active answer textarea for a fresh response
+"pause timer"	pauseInterviewTimer()	Temporarily halts the session countdown timer
+"resume timer"	resumeInterviewTimer()	Resumes active question countdown
+"submit interview"	finalizeInterview()	Ends session, triggers LLM evaluation, opens Scorecard
+📂 Project Directory Structure
+ai-interview-pro/
+├── index.html                   # Core Single Page Application entrypoint
+├── css/
+│   ├── main.css                 # Base theme variables, glassmorphism, typography
+│   ├── auth.css                 # Login and registration modal aesthetics
+│   ├── dashboard.css            # Candidate dashboard and metric cards styling
+│   ├── interview.css            # Live interview room, avatar visualizer, controls
+│   └── scorecard.css            # Evaluation metrics, SVG gauges, feedback accordion
+├── js/
+│   ├── app.js                   # Application state manager & router
+│   ├── auth.js                  # User authentication & session persistence
+│   ├── dashboard.js             # Metrics aggregation & recent activity logic
+│   ├── interview.js             # STT dictation, voice command engine & TTS controller
+│   ├── scorecard.js             # Scorecard renderer, category breakdown & advice cards
+│   ├── history.js               # Historical interview logs & clearing utilities
+│   └── visualizer.js            # Holographic canvas audio waveform generator
+├── backend/
+│   ├── app.py                   # Flask REST server, prompt pipelines, SQLite operations
+│   ├── interview_platform.db    # SQLite database holding interview history and audit logs
+│   ├── requirements.txt         # Python package dependencies
+│   └── README.md                # Dedicated backend setup & API documentation
+├── assets/                      # Application icons, demo avatars, and branding graphics
+├── .env.example                 # Environment configuration template
+├── .gitignore                   # Excludes secret keys, virtual environments, and caches
+└── README.md                    # Primary project documentation
+🚀 Getting Started & Local Setup
+Prerequisites
+Python 3.10+ installed on your system.
+Modern web browser with Web Speech API support (Google Chrome, Microsoft Edge, or Brave recommended).
+An OpenRouter API Key (or Google Gemini API Key) for LLM evaluation.
+Step 1: Clone the Repository
+git clone https://github.com/MaheeshVarma-Ugge/Capstone-Project.git
+cd AI-INTERVIEW-PREPARATION-CAPSTONE-PROJECT-TEAM190
+Step 2: Configure Environment Variables
+Copy the template configuration file to .env:
 
-2. **Authentication (Login & Register)**:
-   - Centered glassmorphic card modal with smooth tab switcher.
-   - Login form with email, password, "Remember Me", and a **1-Click Instant Demo Login** button for quick testing.
-   - Register form with name, email, password, and target role dropdown.
+cp .env.example .env
+Open .env in any text editor and provide your credentials:
 
-3. **Dashboard (Post-Login View)**:
-   - **Zero Prior Interviews Guarantee**: Starts fresh with **0 completed interviews**, showing an inviting onboarding empty state card and prompt to start your first session (no fake pre-filled 12 interviews).
-   - Dynamic metrics: Total Interviews Completed (`0`), Average Score (`--`), Target Role indicator, and Readiness score.
-   - Responsive sidebar with user avatar, name, active role, navigation links, and logout button.
+OPENROUTER_API_KEY=your_actual_api_key_here
+OPENROUTER_MODEL=z-ai/glm-5.3-flash
+PORT=5005
+Step 3: Set Up and Run the Flask Backend
+Open a terminal in the project directory:
 
-4. **Setup Workflow (Resume Upload & JD Input)**:
-   - **Step 1: Resume Upload**: Drag-and-drop file upload zone supporting `.pdf` and `.docx` with animated parsing progress and extracted skill tag chips.
-   - **Step 2: Role & JD Setup**: Role selector (Software Engineer, Data Scientist, Product Manager, HR Specialist), category selection checkboxes (*Technical*, *Aptitude*, *HR/Behavioral*), question count selector (3 or 5), and job description / key skills text area.
-
-5. **Interactive Interview Simulator**:
-   - Real-time interview card with question category color badge (*Technical*, *Aptitude*, *HR*), progress bar, and live ticking timer with pause/resume capability.
-   - AI Interviewer persona box with animated audio speech waveform.
-   - **Web Speech API integration**:
-     - *Read Aloud*: Text-to-speech AI reads the question aloud with voice visualizer animation.
-     - *Voice Dictation*: Speech recognition microphone button to speak your answers.
-   - Text answer input box with real-time character & word counter.
-   - Next Question, Skip Question, and End Session controls with confirmation.
-
-6. **Detailed Performance & Feedback Screen**:
-   - Animated SVG circular score gauge (0-100) with hiring recommendation badge (*Strong Hire*, *Qualified*, *Needs Practice*).
-   - Metric breakdown progress bars evaluating:
-     - **Technical Accuracy %**
-     - **Communication & Clarity %**
-     - **Aptitude & Problem Solving %**
-   - Actionable *Key Strengths* and *Areas for Improvement* bullet lists.
-   - Question-by-question accordion deep dive showing your submitted response, AI performance critique with detected concepts, and AI recommended model answer.
-
-7. **Dedicated User Profile Page**:
-   - **Editable Profile Photo**:
-     - Click **"Upload Custom Image"** or click on the avatar overlay to choose any local image from your device (instantly converted via `FileReader` to a data URI and saved).
-     - Or choose from a curated gallery of preset tech avatars.
-     - **Instant Sync**: Updates immediately across the sidebar avatar, topbar avatar, and profile card without reloading!
-   - **Editable Profile Form**:
-     - Full Name, Email, Phone Number, Target Job Role, Experience Level, and Bio / Pitch.
-     - Interactive **Key Skills Tag Manager** (add new skills by typing and pressing Enter or Add, remove with &times;).
-     - Save Profile button with validation and toast confirmation.
-
-8. **Analytics & History Screen**:
-   - Displays all completed interviews taken during the session (starts at 0 and grows dynamically).
-   - View detailed scorecards of any past session.
-   - Option to clear history and reset counters back to 0 anytime.
-
----
-
-## 🛠️ How to Open & Run
-
-This is a **Frontend-only Single Page Application** with **zero build steps** or external package dependencies. Unzip it into its own folder — `index.html` sits at the top level, so serving that folder is all you need.
-
-### Option 1: Direct in Browser
-Double-click or open `index.html` directly in Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari.
-
-### Option 2: Local HTTP Server (Recommended)
-`cd` into the folder that directly contains `index.html` (the one you just unzipped), then run:
-```powershell
-python -m http.server 5000
-```
-Then n
-avigate to **`http://localhost:5000`** — the app loads immediately, no extra folder in the URL.
-
-> If you instead see a plain "Directory listing for /" page, it means the server was started one folder too high (e.g. from the parent folder containing this one). `cd` one level down into the folder with `index.html` in it and restart the server.
-
-### Optional: Save interviews to a real SQLite database
-By default the app stores everything in browser localStorage. If you also
-want every completed interview saved into an actual `.db` file you can open
-in VS Code, start the small Flask backend alongside the frontend — see
-`backend/README.md`. This is fully optional; the app works completely fine
-without it.
-
-
-# Terminal 1 — website
-cd ai-interview-pro
-python -m http.server 5000
-# Terminal 2 — database backend
-cd ai-interview-pro
+# Navigate to backend directory
 cd backend
+
+# Install dependencies
 pip install -r requirements.txt
+
+# Run the backend server
 python app.py
+The Flask backend will initialize the SQLite database (interview_platform.db) and begin listening on http://localhost:5005.
+
+Step 4: Run the Frontend Application
+Open a second terminal in the root directory:
+
+# Start a simple HTTP server
+python -m http.server 5000
+Open your browser and navigate to:
+
+http://localhost:5000
+📊 Evaluation & Scoring Methodology
+The evaluation engine adheres to the STAR Framework (Situation, Task, Action, Result), assessing responses across three core domains:
+
+
+Technical Accuracy (45%): Correctness of syntax, architecture patterns, complexity analysis (
+O
+(
+n
+)
+ bounds), and industry best practices.
+Aptitude & Problem Solving (30%): Logical deduction, edge-case consideration, structured breakdown, and analytical reasoning.
+Communication & Structure (25%): Conciseness, presence of concrete action verbs, clarity of thought, and alignment with the STAR framework.
+🔒 Security, Privacy & Integrity
+Credential Isolation: API keys are managed strictly server-side through environment variables (.env). Client requests never expose or transmit raw provider credentials.
+Plagiarism & Originality Guarantee: All prompt generation templates, speech engine integrations, and evaluation heuristics were independently authored and tested for this capstone project.
+Client-Side Data Protection: Candidate profile avatars, session tokens, and local cache records are sanitized to prevent cross-site scripting (XSS) and injection vulnerabilities.
+👥 Capstone Project Information
+Project Title: AI Interview Preparation System
+
+Team ID: Team 190
+
+Team Members Names & Roles:
+
+Ugge Maheesh Varma (Product Lead)
+
+Kodam Shishir Bhagath (Frontend & UX)
+
+Vedasree Maduri (AI & ML Engineer)
+
+Vadde Mokshitha (Database Designer (Backend))
+
+Pulluri Hari Charan (Documents Formatter)
+
+Academic Year: 2026
+
+
+📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
