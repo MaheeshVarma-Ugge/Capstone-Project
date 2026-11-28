@@ -1,0 +1,11 @@
+# Environment variables
+.env
+*.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local SQLite databases (optional, or tracked)
+*.db-journal
