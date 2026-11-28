@@ -230,11 +230,11 @@ pie title Evaluation Weight Distribution
 - **Project Title:** AI Interview Preparation System
 - **Team ID:** Team 190
 - **Team Members Names & Roles:**
-- Ugge Maheesh Varma (Product Lead)
-- Kodam Shishir Bhagath (Frontend & UX)
-- Vedasree Maduri (AI & ML Engineer)
-- Vadde Mokshitha (Database Designer (Backend))
-- Pulluri Hari Charan (Documents Formatter)
+- Ugge Maheesh Varma 
+- Kodam Shishir Bhagath 
+- Vedasree Maduri 
+- Vadde Mokshitha 
+- Pulluri Hari Charan 
   
 - **Academic Year:** 2026
 - **Target Repository:**
