@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Pro — Next-Gen AI Mock Interview Platform</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Root Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/views.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+  <div class="ambient-glow ambient-glow-3"></div>
+
+  <!-- Interactive Floating Cyber Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- SVG Defs for Radial Progress Gradient -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6366f1" />
+        <stop offset="50%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Global Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- =========================================================================
+       1. LANDING PAGE VIEW CONTAINER
+       ========================================================================= -->
+  <div id="landing-view-container">
+    <!-- Navigation Bar -->
+    <header class="landing-header">
+      <nav class="landing-nav">
+        <div class="brand-logo" onclick="router.navigateTo('landing')">
+          <div class="logo-icon-wrap">
+            <svg width="22" height="22" fill="#ffffff" viewBox="0 0 16 16">
+              <path d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0z"/>
+              <path d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708z"/>
+            </svg>
+          </div>
+          <span>InterviewPro</span>
+          <span class="ai-pill">AI 2.0</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#features" class="nav-link">Platform Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#roles" class="nav-link">Target Roles</a></li>
+        </ul>
+
+        <div class="nav-ctas">
+          <button class="btn btn-icon btn-outline theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Theme" style="border-radius: var(--radius-full);">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8"/></svg>
+          </button>
+          <button class="btn btn-outline" onclick="router.navigateTo('auth')">Sign In</button>
+          <button class="btn btn-primary" onclick="router.navigateTo('auth')">Get Started Free</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+      <section class="hero-section">
+        <div class="hero-content">
+          <div class="hero-badge-pill">
+            <span class="typing-dot"></span>
+            <span>Next-Gen Interactive AI Interviewer</span>
+          </div>
+          <h1 class="hero-title">
+            Ace Your Next Interview with <span class="gradient-text">AI Precision</span>
+          </h1>
+          <p class="hero-subtitle">
+            Simulate realistic technical, aptitude, and behavioral interviews with an interactive talking AI interviewer. Tailored to your resume, role, and difficulty level with real-time audio lip-sync, speech analysis, and STAR coaching.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="router.navigateTo('auth')">
+              Start Free Mock Session
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"/></svg>
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="router.navigateTo('auth')">
+              Explore Demo Platform
+            </button>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="hero-stat-item">
+              <h4>98%</h4>
+              <p>Candidate Confidence</p>
+            </div>
+            <div class="hero-stat-item">
+              <h4>50k+</h4>
+              <p>Questions Evaluated</p>
+            </div>
+            <div class="hero-stat-item">
+              <h4>4.9/5</h4>
+              <p>Top Offer Success Rate</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Mockup Card -->
+        <div class="hero-visual">
+          <div class="hero-preview-card glass-card">
+            <div class="preview-card-header">
+              <div class="interviewer-status">
+                <div class="ai-avatar-glow">
+                  <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.95rem;">Talking AI Interviewer</div>
+                  <div style="font-size: 0.78rem; color: var(--accent-cyan); display: flex; align-items: center; gap: 6px;">
+                    <span class="typing-dot" style="background: var(--accent-emerald);"></span>
+                    Interactive Lip-Sync Active
+                  </div>
+                </div>
+              </div>
+              <span class="badge badge-tech">Live System Design</span>
+            </div>
+
+            <div class="preview-question-box">
+              <h5>Question 1 of 3 • Senior Level</h5>
+              <p>"From your resume experience in distributed services: How would you architect an idempotent payment processing service that handles network timeouts without double charging?"</p>
+            </div>
+
+            <div class="preview-answer-demo">
+              <span class="typing-dot"></span>
+              <span>Candidate speech analysis: Idempotency keys, two-phase commits, and distributed locks detected...</span>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.82rem; color: var(--text-muted);">AI Scoring: <strong>92/100 (Strong Hire)</strong></span>
+              <button class="btn btn-sm btn-primary" onclick="router.navigateTo('auth')">Launch Practice Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid Section -->
+      <section id="features" class="features-section">
+        <div class="section-header">
+          <span class="badge badge-tech" style="margin-bottom: 12px;">Core Capabilities</span>
+          <h2 class="section-title">Engineered for Real Job Offers</h2>
+          <p class="section-subtitle">
+            Experience realistic hiring bar simulations powered by LLM intelligence and adaptive question synthesis.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card glass-card glass-card-hover">
+            <div class="feature-icon-box feature-icon-cyan">
+              <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M4 4h8v1H4zm0 3h8v1H4zm0 3h5v1H4z"/></svg>
+            </div>
+            <h3>Resume & JD Question Synthesis</h3>
+            <p>Our generative engine deeply parses your uploaded resume and target job description to synthesize bespoke, non-repeating questions tailored to your exact tech stack.</p>
+          </div>
+
+          <div class="feature-card glass-card glass-card-hover">
+            <div class="feature-icon-box feature-icon-purple">
+              <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/></svg>
+            </div>
+            <h3>Talking AI Interviewer</h3>
+            <p>Interact with an animated AI Face Avatar that speaks questions aloud with audio lip-sync and listens to your voice dictation in real time.</p>
+          </div>
+
+          <div class="feature-card glass-card glass-card-hover">
+            <div class="feature-icon-box feature-icon-pink">
+              <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 13.5A.5.5 0 0 1 3 13h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m.5-4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
+            </div>
+            <h3>AI Key Strengths & Growth Areas</h3>
+            <p>Receive comprehensive scorecards breaking down Technical Accuracy, Communication Clarity, and Aptitude, with actionable AI-recommended model answers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="workflow-section">
+        <div class="section-header">
+          <span class="badge badge-apt" style="margin-bottom: 12px;">Seamless Flow</span>
+          <h2 class="section-title">How It Works in 3 Steps</h2>
+          <p class="section-subtitle">Set up your tailored session in under two minutes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card glass-card">
+            <div class="step-number">01</div>
+            <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Configure Role & JD</h3>
+            <p>Input your target role, job description, difficulty level, and optionally upload your resume (or skip).</p>
+          </div>
+
+          <div class="step-card glass-card">
+            <div class="step-number">02</div>
+            <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Live AI Simulation</h3>
+            <p>Practice with the talking AI avatar. Listen to questions spoken aloud and dictate your answers with voice recognition.</p>
+          </div>
+
+          <div class="step-card glass-card">
+            <div class="step-number">03</div>
+            <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Actionable Analytics</h3>
+            <p>Review your radial readiness score, identified technical concepts, and AI Key Strengths on your permanent analytics dashboard.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       2. AUTHENTICATION VIEW CONTAINER (ZERO PRE-FILLED DUMMY DATA)
+       ========================================================================= -->
+  <div id="auth-view-container" class="auth-wrapper" style="display: none;">
+    <div class="auth-card glass-card">
+      <div class="auth-header">
+        <div class="brand-logo" style="justify-content: center; margin-bottom: 14px;" onclick="router.navigateTo('landing')">
+          <div class="logo-icon-wrap">
+            <svg width="20" height="20" fill="#ffffff" viewBox="0 0 16 16"><path d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0z"/></svg>
+          </div>
+          <span>InterviewPro</span>
+          <span class="ai-pill">AI</span>
+        </div>
+        <h2 id="auth-heading" style="font-size: 1.45rem;">Account Access</h2>
+        <p style="font-size: 0.88rem; margin-top: 4px;">Sign in to save your mock interview scores and profile</p>
+      </div>
+
+      <!-- Toggle Tabs -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tab-btn-login">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="tab-btn-register">Create Account</button>
+      </div>
+
+      <!-- Login Form (Clean inputs, NO hardcoded default dummy values!) -->
+      <form id="auth-login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email or Username</label>
+          <input type="email" id="login-email" class="form-input" placeholder="Enter your email address" required />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Password</span>
+            <a href="#" style="font-size: 0.78rem; color: var(--accent-cyan);" onclick="showToast('Password reset link sent to your email.', 'info'); return false;">Forgot Password?</a>
+          </div>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="auth-register-form" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="register-name">Full Name</label>
+          <input type="text" id="register-name" class="form-input" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-email">Email Address</label>
+          <input type="email" id="register-email" class="form-input" placeholder="Enter your email address" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-password">Create Password</label>
+          <input type="password" id="register-password" class="form-input" placeholder="Create a strong password" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-role">Target Job Role</label>
+          <select id="register-role" class="form-select">
+            <option value="Software Engineer">Software Engineer / Full Stack</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Data Scientist">Data Scientist / AI Engineer</option>
+            <option value="Product Manager">Product Manager</option>
+            <option value="DevOps / Cloud Engineer">DevOps / Cloud Engineer</option>
+            <option value="HR Specialist">HR Specialist / Recruiter</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 10px;">
+          Create Free Account
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="#" style="font-size: 0.82rem; color: var(--text-muted);" onclick="router.navigateTo('landing'); return false;">
+          &larr; Back to Landing Page
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. APP SHELL & INTERNAL VIEWS (DASHBOARD, SETUP, SIMULATOR, FEEDBACK, PROFILE)
+       ========================================================================= -->
+  <div id="app-dashboard-container" class="app-container" style="display: none;">
+    <!-- Dynamic Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo" onclick="router.navigateTo('dashboard')">
+          <div class="logo-icon-wrap">
+            <svg width="20" height="20" fill="#ffffff" viewBox="0 0 16 16"><path d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0z"/></svg>
+          </div>
+          <span>InterviewPro</span>
+        </div>
+      </div>
+
+      <!-- Dynamic User Card (Click to open Profile) -->
+      <div class="sidebar-user-card" data-nav="profile" title="Click to view and edit profile">
+        <img id="sidebar-avatar-img" src="" alt="Avatar" class="user-avatar" />
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Candidate</div>
+          <div class="sidebar-user-role" id="sidebar-user-role">Software Engineer</div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-item active" data-nav="dashboard">
+          <div class="sidebar-nav-icon">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/></svg>
+          </div>
+          <span>Dashboard</span>
+        </div>
+
+        <div class="sidebar-nav-item" data-nav="setup">
+          <div class="sidebar-nav-icon">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/></svg>
+          </div>
+          <span>New Mock Interview</span>
+        </div>
+
+        <div class="sidebar-nav-item" data-nav="analytics">
+          <div class="sidebar-nav-icon">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></svg>
+          </div>
+          <span>Analytics & History</span>
+        </div>
+
+        <!-- Separate Profile Page Link -->
+        <div class="sidebar-nav-item" data-nav="profile">
+          <div class="sidebar-nav-icon">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/></svg>
+          </div>
+          <span>User Profile</span>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" id="btn-sidebar-logout" style="width: 100%; font-size: 0.85rem;">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/><path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/></svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main-content">
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="btn btn-icon btn-secondary" id="btn-mobile-menu" style="display: none;">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h2 id="topbar-page-title">Dashboard Overview</h2>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-icon btn-secondary theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme" style="width: 38px; height: 38px; border-radius: var(--radius-full);">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8"/></svg>
+          </button>
+          <span id="topbar-user-greeting" style="font-size: 0.9rem; color: var(--text-secondary);">Welcome, Candidate</span>
+          <img id="topbar-avatar-img" src="" alt="Avatar" class="user-avatar" style="width: 38px; height: 38px; cursor: pointer;" data-nav="profile" title="View Profile" />
+        </div>
+      </header>
+
+      <div class="dashboard-viewport">
+        <!-- ===================================================================
+             SCREEN 3: MAIN DASHBOARD VIEW
+             =================================================================== -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Dynamic Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card glass-card">
+              <div class="metric-icon-wrap" style="background: rgba(99, 102, 241, 0.15); color: var(--primary);">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/></svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-title">Interviews Completed</span>
+                <span class="metric-value" id="metric-total-interviews">0</span>
+                <span class="metric-sub">Total completed sessions</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-icon-wrap" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan);">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5c0 .538-.012 1.05-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.774-3.333 3.03v2.044h2a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1h2v-2.044c-1.455-.256-2.543-1.165-3.333-3.03a3 3 0 1 1-1.133-5.89C2.512 1.55 2.5 1.038 2.5.5"/></svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-title">Average AI Score</span>
+                <span class="metric-value" id="metric-avg-score">--</span>
+                <span class="metric-sub">Evaluated benchmark rating</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-icon-wrap" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber);">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-title">Target Role</span>
+                <span class="metric-value" id="metric-target-role" style="font-size: 1.2rem;">Software Engineer</span>
+                <span class="metric-sub">Active career focus</span>
+              </div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-icon-wrap" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg>
+              </div>
+              <div class="metric-details">
+                <span class="metric-title">Readiness Status</span>
+                <span class="metric-value" id="metric-readiness-val">--</span>
+                <span class="metric-sub" id="metric-readiness-sub">Not Evaluated Yet</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Start Banner -->
+          <div class="dashboard-welcome-banner glass-card">
+            <div class="welcome-text">
+              <h2>Launch Your Next Mock Interview</h2>
+              <p>Tailor questions with your job role, description, and resume to practice under timed conditions with our talking AI avatar.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="router.navigateTo('setup')">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg>
+              Start New Mock Interview
+            </button>
+          </div>
+
+          <!-- Recent Sessions -->
+          <div class="recent-interviews-section">
+            <div class="section-title-row">
+              <h3>Recent Mock Interviews</h3>
+              <button class="btn btn-sm btn-outline" onclick="router.navigateTo('analytics')">View All History</button>
+            </div>
+            <div id="dashboard-recent-table-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 4: NEW MOCK INTERVIEW SETUP (REVAMPED AS REQUESTED)
+             =================================================================== -->
+        <section id="view-setup" class="view-section">
+          <div class="setup-container">
+            <div class="glass-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 16px;">
+                <div>
+                  <h2 style="font-size: 1.45rem;">Configure New Mock Interview</h2>
+                  <p style="font-size: 0.88rem; margin-top: 4px;">Customized role, description, resume, and difficulty settings</p>
+                </div>
+              </div>
+
+              <!-- 1. Name of Job Role -->
+              <div class="form-group">
+                <label class="form-label" for="setup-role-input">
+                  <span>Name of Job Role</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">Type or select from common roles</span>
+                </label>
+                <input type="text" id="setup-role-input" class="form-input" placeholder="e.g. Senior Full Stack Engineer, Data Scientist, Product Manager" value="Software Engineer" required />
+                <div class="role-quick-chips">
+                  <span class="role-chip selected" data-role="Software Engineer">Software Engineer</span>
+                  <span class="role-chip" data-role="Frontend Developer">Frontend Developer</span>
+                  <span class="role-chip" data-role="Data Scientist">Data Scientist</span>
+                  <span class="role-chip" data-role="Product Manager">Product Manager</span>
+                  <span class="role-chip" data-role="DevOps / Cloud Engineer">DevOps / Cloud</span>
+                  <span class="role-chip" data-role="HR Specialist">HR Specialist</span>
+                </div>
+              </div>
+
+              <!-- 2. Job Description -->
+              <div class="form-group">
+                <label class="form-label" for="setup-jd-textarea">
+                  <span>Job Description / Key Skills</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">Target requirements for bespoke questions</span>
+                </label>
+                <textarea id="setup-jd-textarea" class="form-textarea" placeholder="Paste the target job description, key required skills, or responsibilities here... (e.g., Designing high-throughput REST and GraphQL APIs, React frontend performance, PostgreSQL database tuning, microservices architecture)"></textarea>
+              </div>
+
+              <!-- 3. Resume Upload OR Skip -->
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Upload Resume (Optional)</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">Questions can be asked directly from your resume</span>
+                </div>
+
+                <div class="upload-dropzone" id="resume-dropzone">
+                  <div class="upload-icon-circle">
+                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z"/></svg>
+                  </div>
+                  <h4 style="font-size: 1.05rem;">Drag & Drop your Resume file (.pdf, .docx, .txt)</h4>
+                  <p style="font-size: 0.85rem; margin: 6px 0 14px;">or click anywhere in this box to browse</p>
+                  <input type="file" id="resume-file-input" accept=".pdf,.docx,.doc,.txt" style="display: none;" />
+                </div>
+
+                <div class="file-uploaded-preview" id="resume-uploaded-preview">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <svg width="24" height="24" fill="var(--accent-cyan)" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>
+                    <div>
+                      <div id="uploaded-file-name" style="font-weight: 600; font-size: 0.9rem;">resume.pdf</div>
+                      <div id="uploaded-file-size" style="font-size: 0.78rem; color: var(--text-muted);">Ready for AI Question Extraction</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="currentResumeText=''; document.getElementById('resume-uploaded-preview').style.display='none'; showToast('Resume removed.', 'info');">Remove</button>
+                </div>
+
+                <div style="margin-top: 10px;">
+                  <label class="form-label" style="font-size: 0.8rem; margin-bottom: 4px;">
+                    <span>Resume Content / Skills Summary (Preserved across all sessions)</span>
+                  </label>
+                  <textarea id="setup-resume-textarea" class="form-textarea" rows="3" placeholder="Upload a resume above or paste your resume text, skills, and projects here to anchor interview questions..."></textarea>
+                </div>
+
+                <!-- Explicit Skip Option -->
+                <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+                  <button type="button" class="btn btn-sm btn-outline" id="btn-skip-resume">
+                    Clear Resume Text
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4. Level of Difficulty -->
+              <div class="form-group">
+                <label class="form-label">Level of Difficulty</label>
+                <div class="difficulty-selector-grid">
+                  <div class="difficulty-pill" data-level="Entry / Junior">
+                    <span class="difficulty-pill-title">Entry / Junior</span>
+                    <span class="difficulty-pill-sub">Foundations & Core Logic</span>
+                  </div>
+                  <div class="difficulty-pill selected" data-level="Mid-Level">
+                    <span class="difficulty-pill-title">Mid-Level</span>
+                    <span class="difficulty-pill-sub">Real-World Scenarios</span>
+                  </div>
+                  <div class="difficulty-pill" data-level="Senior">
+                    <span class="difficulty-pill-title">Senior</span>
+                    <span class="difficulty-pill-sub">System Design & Scale</span>
+                  </div>
+                  <div class="difficulty-pill" data-level="Lead / Principal">
+                    <span class="difficulty-pill-title">Lead / Principal</span>
+                    <span class="difficulty-pill-sub">Strategy & Org Impact</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Number of Questions & Focus Categories -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                  <label class="form-label" for="setup-question-count">Number of Questions</label>
+                  <select id="setup-question-count" class="form-select">
+                    <option value="3" selected>3 Questions (Quick Practice • ~10 mins)</option>
+                    <option value="5">5 Questions (Standard Loop • ~20 mins)</option>
+                    <option value="10">10 Questions (Comprehensive Deep-Dive)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Question Categories</label>
+                  <div style="display: flex; gap: 10px; margin-top: 4px;">
+                    <label class="category-card-select selected" style="flex: 1; padding: 10px 12px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge badge-tech" style="font-size: 0.72rem;">Tech</span>
+                        <input type="checkbox" id="chk-cat-tech" checked style="display:none;" />
+                      </div>
+                      <span style="font-size: 0.8rem; font-weight: 600;">Coding & Arch</span>
+                    </label>
+
+                    <label class="category-card-select selected" style="flex: 1; padding: 10px 12px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge badge-apt" style="font-size: 0.72rem;">Apt</span>
+                        <input type="checkbox" id="chk-cat-apt" checked style="display:none;" />
+                      </div>
+                      <span style="font-size: 0.8rem; font-weight: 600;">Analytical</span>
+                    </label>
+
+                    <label class="category-card-select selected" style="flex: 1; padding: 10px 12px;">
+                      <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge badge-hr" style="font-size: 0.72rem;">HR</span>
+                        <input type="checkbox" id="chk-cat-hr" checked style="display:none;" />
+                      </div>
+                      <span style="font-size: 0.8rem; font-weight: 600;">Behavioral</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Voice Narration Toggle -->
+              <div class="glass-card" style="margin-top: 20px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <svg width="22" height="22" fill="var(--accent-cyan)" viewBox="0 0 16 16"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.5 4.5 0 0 0 10.025 8a4.5 4.5 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg>
+                  <div>
+                    <div style="font-weight: 600; font-size: 0.92rem;">AI Voice Narration</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">When on, the AI interviewer reads each question aloud and can repeat it anytime.</div>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span id="setup-voice-status-text" class="voice-status-pill on">ON</span>
+                  <label class="voice-toggle-switch" title="Toggle AI Voice Narration">
+                    <input type="checkbox" id="setup-voice-toggle" checked />
+                    <span class="voice-toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Launch Action Button -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 28px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <button class="btn btn-outline" onclick="router.navigateTo('dashboard')">&larr; Return to Dashboard</button>
+                <button class="btn btn-primary btn-lg" id="setup-btn-launch-interview">
+                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg>
+                  Launch Interview Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 5: INTERACTIVE SIMULATOR (WITH TALKING AI FACE AVATAR)
+             =================================================================== -->
+        <section id="view-simulator" class="view-section">
+          <div class="simulator-container">
+            <!-- Simulator Top Bar -->
+            <div class="simulator-top-bar">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span id="sim-question-category" class="badge badge-tech">Technical Assessment</span>
+                <span id="sim-question-counter" style="font-weight: 600; font-size: 0.9rem; color: var(--text-secondary);">Question 1 of 3</span>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <label class="voice-toggle-switch voice-toggle-switch-sm" title="Toggle AI voice narration">
+                  <input type="checkbox" id="sim-voice-toggle" checked />
+                  <span class="voice-toggle-slider"></span>
+                </label>
+                <div class="interview-timer-badge">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/></svg>
+                  <span id="interview-clock-display">00:00</span>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-timer-pause">Pause</button>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrap" style="margin-bottom: 24px;">
+              <div class="progress-bar-fill fill-cyan" id="sim-progress-bar-fill" style="width: 33%;"></div>
+            </div>
+
+            <!-- FUTURISTIC TALKING AI FACE AVATAR STAGE -->
+            <div class="talking-ai-stage" id="talking-ai-stage">
+              <div class="hologram-scanline"></div>
+
+              <!-- Transparent Iron Man blueprint outline — no rectangular image background -->
+              <div class="ai-face-hologram-wrap" id="ai-face-hologram">
+                <img
+                  class="ai-interviewer-outline"
+                  src="assets/ai-interviewer-outline.png"
+                  alt="AI interviewer Iron Man blueprint outline"
+                />
+              </div>
+
+              <!-- AI Mouth Audio-Wave Lip-Sync Visualizer -->
+              <div class="ai-mouth-wave" id="ai-avatar-mouth-wave">
+                <div class="ai-mouth-bar"></div>
+                <div class="ai-mouth-bar"></div>
+                <div class="ai-mouth-bar"></div>
+                <div class="ai-mouth-bar"></div>
+                <div class="ai-mouth-bar"></div>
+              </div>
+
+              <!-- Real-time Status Badge & Controls -->
+              <div style="display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; justify-content: center;">
+                <div class="ai-status-indicator">
+                  <span class="ai-status-dot"></span>
+                  <span id="ai-avatar-status-text">AI Interviewer: Ready • Timer active</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-speak-question">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.5 4.5 0 0 0 10.025 8a4.5 4.5 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg>
+                  Read Aloud
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Question Card -->
+            <div class="active-question-card glass-card">
+              <h3 id="sim-question-text">Loading question...</h3>
+            </div>
+
+            <!-- AI Trainer / Coach Panel -->
+            <div class="ai-trainer-panel glass-card" id="ai-trainer-panel">
+              <div class="ai-trainer-header">
+                <div class="ai-trainer-avatar">🎓</div>
+                <div>
+                  <div class="ai-trainer-title">AI Trainer</div>
+                  <div class="ai-trainer-subtitle">Live coaching for this question</div>
+                </div>
+              </div>
+              <p id="sim-question-tip" class="ai-trainer-tip">
+                Focus on structured problem solving, specific technical decisions, and measurable outcomes.
+              </p>
+              <p id="ai-trainer-live-note" class="ai-trainer-live-note">
+                💡 Use the <strong>STAR method</strong> — Situation, Task, Action, Result — to keep your answer structured.
+              </p>
+            </div>
+
+            <!-- Answer Input Area -->
+            <div class="answer-input-container">
+              <textarea id="sim-answer-textarea" class="form-textarea answer-textarea" placeholder="Type your response here, or tap the mic to speak your answer..."></textarea>
+              <div class="answer-meta-bar">
+                <span id="sim-word-count">0 words | 0 characters</span>
+                <button class="mic-fab" id="btn-voice-dictation" title="Click to record your spoken answer">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/><path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0z"/></svg>
+                  <span class="mic-fab-pulse"></span>
+                </button>
+              </div>
+              <div id="mic-status-label" class="mic-status-label">Tap the mic to dictate your answer by voice</div>
+            </div>
+
+            <!-- Controls -->
+            <div class="simulator-controls">
+              <button class="btn btn-danger btn-sm" id="sim-btn-end-session">End Session</button>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-secondary" id="sim-btn-skip">Skip Question</button>
+                <button class="btn btn-primary" id="sim-btn-submit-next">
+                  Next Question
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 6: DETAILED PERFORMANCE & SCORECARD
+             =================================================================== -->
+        <section id="view-feedback" class="view-section">
+          <div class="feedback-container">
+            <div class="scorecard-hero glass-card">
+              <div class="score-circle-wrap">
+                <svg class="score-svg" viewBox="0 0 120 120">
+                  <circle class="score-bg-circle" cx="60" cy="60" r="54" />
+                  <circle class="score-progress-circle" id="score-circle-progress" cx="60" cy="60" r="54" />
+                </svg>
+                <div class="score-text-center">
+                  <span class="score-val" id="feedback-overall-score">--</span>
+                  <span class="score-unit">Overall</span>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                  <span class="badge badge-success" id="feedback-rating-badge">Evaluation Complete</span>
+                  <span id="feedback-role-name" style="font-size: 0.88rem; color: var(--text-muted);">Interview Simulation</span>
+                </div>
+                <h2 style="font-size: 1.85rem; margin-bottom: 10px;">Interview Performance Report</h2>
+                <p id="feedback-summary-text" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary);">
+                  Detailed AI scorecard breaking down technical depth, communication structure, and targeted improvement areas.
+                </p>
+              </div>
+            </div>
+
+            <div class="metrics-breakdown-grid">
+              <div class="breakdown-card glass-card">
+                <h4>Technical Accuracy</h4>
+                <div class="breakdown-score" id="fb-metric-tech" style="color: var(--accent-cyan);">--%</div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill fill-cyan" id="fb-bar-tech" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="breakdown-card glass-card">
+                <h4>Communication & Clarity</h4>
+                <div class="breakdown-score" id="fb-metric-comm" style="color: var(--accent-rose);">--%</div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill fill-rose" id="fb-bar-comm" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="breakdown-card glass-card">
+                <h4>Aptitude & Problem Solving</h4>
+                <div class="breakdown-score" id="fb-metric-apt" style="color: var(--accent-amber);">--%</div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill fill-amber" id="fb-bar-apt" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="insights-grid">
+              <div class="insight-card glass-card">
+                <h3 style="color: var(--accent-emerald);">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
+                  Key Strengths
+                </h3>
+                <ul class="insight-list" id="fb-strengths-list"></ul>
+              </div>
+
+              <div class="insight-card glass-card">
+                <h3 style="color: var(--accent-amber);">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                  Areas for Improvement
+                </h3>
+                <ul class="insight-list" id="fb-improvements-list"></ul>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 28px;">
+              <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Question-by-Question Deep Dive & Model Answers</h3>
+              <div id="fb-questions-breakdown"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 32px;">
+              <button class="btn btn-secondary" onclick="router.navigateTo('dashboard')">&larr; Return to Dashboard</button>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-outline" onclick="window.print()">Export Scorecard</button>
+                <button class="btn btn-primary" onclick="router.navigateTo('setup')">Practice Another Interview</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 7: USER PROFILE PAGE (PHOTO UPLOAD & EDITING)
+             =================================================================== -->
+        <section id="view-profile" class="view-section">
+          <div class="profile-container">
+            <div class="profile-header-card glass-card">
+              <div class="profile-avatar-wrapper">
+                <img id="profile-page-avatar" src="" alt="Profile Photo" class="user-avatar avatar-xl" />
+                <div class="avatar-upload-overlay" id="profile-avatar-overlay" title="Click to upload custom photo">
+                  <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 7.172 2H4.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 1.172 4zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg>
+                  <span>Edit Photo</span>
+                </div>
+              </div>
+
+              <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                  <h2 id="profile-display-name" style="font-size: 1.6rem;">Candidate Profile</h2>
+                  <span class="badge badge-success">Active</span>
+                </div>
+                <div id="profile-display-role" style="font-size: 0.95rem; color: var(--accent-cyan); margin-bottom: 6px;">
+                  Software Engineer • Mid-Level (3-5 Years)
+                </div>
+                <div id="profile-member-since" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+                  Active Account
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-upload-profile-photo">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z"/></svg>
+                    Upload Custom Image
+                  </button>
+                  <input type="file" id="profile-photo-file-input" accept="image/*" style="display: none;" />
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">or pick a preset:</span>
+                </div>
+
+                <div class="avatar-preset-picker" id="preset-avatar-container"></div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="font-size: 1.25rem; margin-bottom: 18px; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+                Edit Profile Information
+              </h3>
+
+              <form id="user-profile-form">
+                <div class="profile-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="profile-name-input">Full Name</label>
+                    <input type="text" id="profile-name-input" class="form-input" placeholder="Your full name" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-email-input">Email Address</label>
+                    <input type="email" id="profile-email-input" class="form-input" placeholder="Your email address" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-phone-input">Phone Number</label>
+                    <input type="tel" id="profile-phone-input" class="form-input" placeholder="+1 (555) 000-0000" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-role-input">Target Job Role</label>
+                    <select id="profile-role-input" class="form-select">
+                      <option value="Software Engineer">Software Engineer</option>
+                      <option value="Frontend Developer">Frontend Developer</option>
+                      <option value="Data Scientist">Data Scientist</option>
+                      <option value="Product Manager">Product Manager</option>
+                      <option value="HR Specialist">HR Specialist</option>
+                      <option value="DevOps Engineer">DevOps Engineer</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-exp-select">Experience Level</label>
+                    <select id="profile-exp-select" class="form-select">
+                      <option value="Entry Level (0-2 Years)">Entry Level (0-2 Years)</option>
+                      <option value="Mid-Level (3-5 Years)">Mid-Level (3-5 Years)</option>
+                      <option value="Senior (5-8 Years)">Senior (5-8 Years)</option>
+                      <option value="Staff / Lead (8+ Years)">Staff / Lead (8+ Years)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group profile-form-full">
+                    <label class="form-label" for="profile-bio-input">Professional Bio / Elevator Pitch</label>
+                    <textarea id="profile-bio-input" class="form-textarea" placeholder="Describe your background, technical achievements, and career focus..."></textarea>
+                  </div>
+                </div>
+
+                <div style="margin-top: 14px; margin-bottom: 24px;">
+                  <label class="form-label" style="margin-bottom: 10px;">Key Skills & Technical Competencies</label>
+                  <div class="extracted-skills-chips" id="profile-skills-list" style="margin-bottom: 14px;"></div>
+                  <div style="display: flex; gap: 10px;">
+                    <input type="text" id="profile-new-skill-input" class="form-input" placeholder="Add a skill (e.g., React, TypeScript, Docker, SQL)..." style="max-width: 380px;" />
+                    <button type="button" class="btn btn-secondary" id="btn-add-profile-skill">Add Skill</button>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 14px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                  <button type="button" class="btn btn-outline" onclick="router.navigateTo('dashboard')">Cancel</button>
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    Save Changes & Update Profile
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SCREEN 8: ANALYTICS & HISTORY (AGGREGATED AI STRENGTHS & DETAILS)
+             =================================================================== -->
+        <section id="view-analytics" class="view-section">
+          <div style="max-width: 1040px; margin: 0 auto;">
+            <div id="analytics-content-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Loaded in Strict Dependency Order -->
+  <script src="js/utils.js?v=2.1"></script>
+  <script src="js/llm_service.js?v=2.1"></script>
+  <script src="js/questions.js?v=2.1"></script>
+  <script src="js/state.js?v=2.1"></script>
+  <script src="js/db_sync.js?v=2.1"></script>
+  <script src="js/profile.js?v=2.1"></script>
+  <script src="js/interview.js?v=2.1"></script>
+  <script src="js/router.js?v=2.1"></script>
+  <script src="js/app.js?v=2.1"></script>
+</body>
+</html>
