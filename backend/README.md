@@ -5,19 +5,6 @@ A Flask REST backend with an embedded SQLite database (`interview_platform.db`) 
 2. **Section-Wise Reports & History**: Complete mock interview scorecards broken down by section (Technical, Aptitude, HR/Behavioral) with individual questions, candidate answers, scores, feedback, strengths, and improvements.
 3. **Dynamic LLM Configuration**: Loads API keys and models from `.env` (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL=z-ai/glm-5.3-flash`) and provides them to the frontend via `/api/config`.
 
----
-
-## ⚙️ Environment Configuration (.env)
-
-Create a `.env` file in the root or `backend/` folder:
-
-```env
-OPENROUTER_API_KEY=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
-OPENROUTER_MODEL=z-ai/glm-5.3-flash
-```
-
----
-
 ## 🗄️ Database Architecture (`interview_platform.db`)
 
 The SQLite database consists of 4 relational tables:
